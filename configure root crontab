@@ -1,0 +1,12 @@
+6. Configure root crontab
+date
+crontab -e
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Morning start and stop
+0 8 * * * /usr/bin/flock -n /run/gcxi.lock /bin/bash /app/genesys/scripts/gcxi_start.sh >> /var/log/gcxi_start.log 2>&1
+30 9 * * * /usr/bin/flock -n /run/gcxi.lock /bin/bash /app/genesys/scripts/gcxi_stop.sh >> /var/log/gcxi_stop.log 2>&1
+
+# Afternoon start and stop
+30 15 * * * /usr/bin/flock -n /run/gcxi.lock /bin/bash /app/genesys/scripts/gcxi_start.sh >> /var/log/gcxi_start.log 2>&1
+0 17 * * * /usr/bin/flock -n /run/gcxi.lock /bin/bash /app/genesys/scripts/gcxi_stop.sh >> /var/log/gcxi_stop.log 2>&1
